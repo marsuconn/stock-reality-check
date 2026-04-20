@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>MU — Reality Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #ede5d3;
+    color: #1a1a1a;
+    font-family: 'Fraunces', Georgia, serif;
+    background-image: radial-gradient(rgba(120,100,70,0.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+  .paper { padding: 32px 40px; max-width: 880px; margin: 0 auto; }
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    border-bottom: 3px double #1a1a1a;
+    margin-bottom: 32px;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #6b5d3f;
+    margin-bottom: 10px;
+  }
+  .title {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    margin: 0;
+  }
+  .title em { font-style: italic; font-weight: 300; }
+  .dateline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-align: right;
+    color: #4a4030;
+    line-height: 1.6;
+  }
+  .dateline .ital { font-style: italic; margin-top: 4px; }
+
+  .company-header { padding-bottom: 28px; border-bottom: 1px solid #c4b896; }
+  .ticker-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    padding: 4px 10px;
+    border: 1.5px solid #1a1a1a;
+    margin-bottom: 16px;
+  }
+  .company-name {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0 0 12px 0;
+  }
+  .company-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #4a4030;
+    margin-bottom: 20px;
+  }
+  .price { font-weight: 600; color: #1a1a1a; font-size: 14px; }
+  .sep { margin: 0 10px; color: #8a7d63; }
+  .sector { font-style: italic; }
+  .overview {
+    font-size: 18px;
+    line-height: 1.55;
+    color: #2a2418;
+    font-style: italic;
+    max-width: 640px;
+    margin: 0;
+  }
+
+  .section { margin-top: 40px; page-break-inside: avoid; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  .section-label.bull { color: #2d5a3d; border-bottom-color: #2d5a3d; }
+  .section-label.bear { color: #a91b0d; border-bottom-color: #a91b0d; }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 40px;
+  }
+  .metric { border-bottom: 1px dotted #8a7d63; padding-bottom: 12px; }
+  .metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #6b5d3f;
+    margin-bottom: 4px;
+  }
+  .metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1a1a;
+    letter-spacing: -0.01em;
+  }
+  .metric-note {
+    font-size: 13px;
+    color: #4a4030;
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    page-break-inside: avoid;
+  }
+  .list { margin: 0; padding-left: 0; list-style: none; }
+  .bullet {
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    padding-left: 20px;
+    position: relative;
+    color: #2a2418;
+  }
+  .bullet::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    opacity: 0.65;
+  }
+  .bullet.flag { color: #4a1a10; }
+
+  .red-flag-box {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: rgba(169, 27, 13, 0.06);
+    border: 1.5px solid #a91b0d;
+    border-left: 6px solid #a91b0d;
+    page-break-inside: avoid;
+  }
+  .red-flag-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #a91b0d;
+    margin-bottom: 14px;
+  }
+
+  .paragraph { font-size: 16px; line-height: 1.65; color: #2a2418; margin: 0; }
+
+  .bottom-line {
+    margin-top: 48px;
+    padding: 32px 36px;
+    background: #1a1a1a;
+    color: #ede5d3;
+    page-break-inside: avoid;
+  }
+  .bottom-line-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #c4b896;
+    margin-bottom: 12px;
+  }
+  .bottom-line-text {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    font-style: italic;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid #c4b896;
+  }
+  .disclaimer {
+    font-size: 12px;
+    color: #6b5d3f;
+    font-style: italic;
+    max-width: 480px;
+    line-height: 1.5;
+  }
+
+  @page { size: Letter; margin: 14mm; }
+</style>
+</head>
+<body>
+  <div class="paper">
+    <div class="masthead">
+      <div>
+        <div class="eyebrow">Vol. I — A Skeptic's Research Desk</div>
+        <h1 class="title">The <em>Reality</em> Check</h1>
+      </div>
+      <div class="dateline">
+        <div>Monday, April 20, 2026</div>
+        <div class="ital">No pumps. No cheerleading.</div>
+      </div>
+    </div>
+
+    <div class="company-header">
+      <div class="ticker-badge">MU</div>
+      <h2 class="company-name">Micron Technology, Inc.</h2>
+      <div class="company-meta">
+        <span class="price">$455.07</span>
+        <span class="sep">·</span>
+        <span>$513.2B market cap</span>
+        <span class="sep">·</span><span class="sector">Semiconductors / Memory &amp; Storage</span>
+      </div>
+      <p class="overview">Micron designs, manufactures, and sells DRAM, NAND, and NOR memory and storage products under the Micron and Crucial brands, serving data centers, PCs, mobile devices, automotive, and industrial customers. It is one of only three companies in the world capable of producing high-bandwidth memory (HBM) at scale, placing it at the center of current AI infrastructure build-outs.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-label">The Numbers</div>
+      <div class="metrics-grid">
+      <div class="metric">
+        <div class="metric-label">Revenue (TTM)</div>
+        <div class="metric-value">$58.1B</div>
+        <div class="metric-note">Up approximately 85.6% year-over-year for the twelve months ending Feb 28, 2026, driven by explosive HBM and data center demand. Q2 FY2026 alone was $23.86B, up 196% year-over-year.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Net Income (TTM)</div>
+        <div class="metric-value">$24.1B</div>
+        <div class="metric-note">Solidly profitable. TTM net income reflects the full force of a memory upcycle; Q1 FY2026 GAAP net income was $5.24B on its own, a 180% YoY gain. Earnings are highly cyclical and can collapse in a downcycle.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Operating Cash Flow (TTM)</div>
+        <div class="metric-value">$30.7B</div>
+        <div class="metric-note">Strong and accelerating. Q2 FY2026 quarterly OCF was $11.9B alone. However, $20.4B in capex over the TTM period consumed the majority; FCF was $10.3B.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Cash on Hand</div>
+        <div class="metric-value">$14.6B</div>
+        <div class="metric-note">Net cash position of approximately $5.8B after netting debt. Adequate buffer, though the $100B megafab commitment in New York and Idaho will require sustained cash generation for years.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Debt</div>
+        <div class="metric-value">$10.8B</div>
+        <div class="metric-note">Manageable relative to earnings. Debt-to-equity is approximately 0.15 and interest coverage is roughly 20x. Company is actively tendering to retire certain outstanding senior notes.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Shares Outstanding</div>
+        <div class="metric-value">1.126B</div>
+        <div class="metric-note">Share count is relatively stable year-over-year; no significant dilution flag. FY2025 count was approximately 1.12B, current is 1.126B — well under the 10% dilution threshold.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Valuation Multiple</div>
+        <div class="metric-value">P/E (TTM): ~21x; Fwd P/E (Q3 guidance implied): ~6x</div>
+        <div class="metric-note">The trailing P/E of roughly 21x looks moderate for a mega-cap tech company. However, memory is notoriously cyclical; at the peak of prior cycles, Micron&#39;s earnings evaporated rapidly. The forward multiple looks cheap only if guidance proves accurate and the cycle extends.</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Short Interest</div>
+        <div class="metric-value">2.78%</div>
+        <div class="metric-note">Low. Short interest of approximately 31.4M shares, or 2.78% of float. Not a meaningful short squeeze or crowded-short setup — this is not a concern at current levels.</div>
+      </div></div>
+    </div>
+
+    <div class="columns">
+      <div class="section" style="margin-top: 40px;">
+        <div class="section-label bull">The Bull Case</div>
+        <ul class="list"><li class="bullet">Revenue nearly tripled year-over-year in Q2 FY2026 to $23.86B, beating analyst consensus of $19.19B by 24%, with Q3 FY2026 guidance of $33.5B implying continued acceleration — management guided a record 81% gross margin for Q3, up from roughly 45% in FY2025.</li><li class="bullet">Micron&#39;s entire calendar 2026 HBM supply is sold out at above-anticipated pricing, and it projects the HBM total addressable market to grow at approximately 40% CAGR from ~$35B in 2025 to ~$100B in 2028 — two years ahead of prior forecasts. HBM4 production for Nvidia&#39;s Vera Rubin platform is already ramping.</li><li class="bullet">Operating cash flow of $11.9B in Q2 FY2026 alone enabled a record quarterly free cash flow of $6.9B, a 77% improvement over Q1. The company reduced total debt by over $5B in three quarters and raised its quarterly dividend 30% to $0.15 per share, signaling management confidence in the cycle.</li><li class="bullet">31 of 31 covering analysts rate MU a &#39;Strong Buy&#39; with a consensus 12-month price target of $453.79. The stock trades at roughly 6x the implied forward earnings based on Q3 guidance, a low multiple for a company with its current growth trajectory and technology position in HBM.</li></ul>
+      </div>
+      <div class="section" style="margin-top: 40px;">
+        <div class="section-label bear">The Bear Case</div>
+        <ul class="list"><li class="bullet">Memory is a commodity business with a well-documented boom-bust history. In FY2023, Micron posted a net loss of approximately $5.8B; in FY2024 it earned just $778M. The current supercycle is AI-driven and real, but supply additions from Samsung and SK Hynix — and eventually Micron&#39;s own new fabs — will eventually pressure pricing.</li><li class="bullet">Capital expenditure commitments are enormous: $20B in FY2026 and a stated $100B commitment over 20+ years for new U.S. fabs in Idaho and New York, with the New York site not producing wafers until the second half of 2028. If the AI capex cycle slows or memory pricing normalizes before those fabs are fully loaded, free cash flow will compress sharply.</li><li class="bullet">Multiple executives have sold stock in recent months: the EVP and Chief Business Officer sold approximately $10.75M in shares on February 2, 2026, and again sold 24,000 shares (~$10.1M) on April 14, 2026. The EVP of Worldwide Sales also sold shares in the same period. Insider sales do not prove a top, but the pattern is notable at all-time-high price levels.</li><li class="bullet">An active securities class action lawsuit covers purchasers between March 29, 2023 and December 18, 2024, alleging materially false and misleading statements about business operations and prospects. The outcome is uncertain but adds legal overhang. Separately, China export restrictions remain a structural risk to a meaningful portion of Micron&#39;s addressable market, and PC and smartphone unit demand in calendar 2026 could decline in the &#39;low double-digits percentage range&#39; per the company&#39;s own guidance language.</li></ul>
+      </div>
+    </div>
+
+    
+      <div class="red-flag-box">
+        <div class="red-flag-label">⚠ Red Flags</div>
+        <ul class="list"><li class="bullet flag">Repeated insider selling at elevated prices: the EVP and Chief Business Officer (Sumit Sadana) sold ~$10.75M on Feb 2, 2026 and ~$10.1M on April 14, 2026; EVP Worldwide Sales (Michael Cordano) also sold shares in April 2026. Multiple senior executives liquidating at or near all-time highs warrants attention.</li><li class="bullet flag">Active securities class action lawsuit (multiple firms) alleging false and misleading statements during the September 2023 to December 2024 period. Outcome and financial exposure are unknown.</li><li class="bullet flag">Extreme capital intensity creates a long-duration bet: $20B in capex in FY2026 and a $100B megafab commitment with Idaho production not until mid-2027 and New York not until 2H 2028. If cycle turns before capacity is needed, depreciation costs will weigh heavily on margins.</li><li class="bullet flag">China market risk is structural: Micron faces an effective ban on selling to certain Chinese customers, and ongoing U.S.-China trade tensions could expand restrictions, removing a significant end market.</li><li class="bullet flag">Revenue growth rate is decelerating even as absolute numbers are large: YoY revenue growth fell from 61.6% in FY2024 to 48.9% in FY2025, and the Q1 FY2026 quarter-over-quarter growth of 45.4% is declining as the comparison base rises. The cycle will eventually mean-revert.</li></ul>
+      </div>
+
+    <div class="section">
+      <div class="section-label">Valuation Check</div>
+      <p class="paragraph">At roughly 21x trailing earnings and an implied ~6x forward P/E based on Q3 FY2026 guidance, MU appears inexpensive relative to other large-cap semiconductors. Nvidia trades at 35-40x forward earnings; Broadcom trades near 25x. On that basis alone, MU looks like a relative value. However, this comparison obscures a critical structural difference: Micron is a commodity hardware producer whose earnings can go from $8.5B to a net loss in under 18 months, as it did between FY2022 and FY2023. Applying a durable-earnings multiple to peak-cycle earnings is a well-documented mistake in this sector. The market is pricing in a sustained supercycle driven by AI infrastructure — a plausible but not guaranteed thesis. If HBM pricing softens post-2027 as supply expands and competitors ramp, the earnings base supporting that ~21x multiple could shrink substantially. The stock is not in &#39;unprofitable premium valuation&#39; territory; it is profitable with genuine cash flow. But investors buying at ~$455 are paying for an extended upcycle to persist, and memory has not historically rewarded that assumption.</p>
+    </div>
+
+    <div class="bottom-line">
+      <div class="bottom-line-label">The Bottom Line</div>
+      <p class="bottom-line-text">Micron is executing at an extraordinary level right now — record revenues, expanding margins, and sold-out HBM capacity — and the AI memory thesis is real and commercially validated, not speculative. The bear case is not about the company&#39;s current execution; it is about cycle duration, the magnitude of future capital commitments, and whether 2026 earnings prove to be a peak or a floor. The stock has more than tripled in the past year and sits near all-time highs, while senior executives are systematically reducing personal exposure. That combination does not make MU uninvestable, but it does mean the margin of safety is thin if AI infrastructure spend plateaus or if memory supply growth outpaces demand post-2027. This is analysis, not advice — do your own work before making any capital allocation decisions.</p>
+    </div>
+
+    <div class="footer">
+      <div class="disclaimer">
+        This is analysis, not advice. Markets are volatile. Past performance does not predict future returns.
+        Do your own research and consider consulting a licensed financial advisor before investing.
+      </div>
+    </div>
+  </div>
+</body>
+</html>
